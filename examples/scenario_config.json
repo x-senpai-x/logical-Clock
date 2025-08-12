@@ -1,0 +1,38 @@
+{
+  "name": "Basic Logical Clock Scenario",
+  "description": "Demonstrates happens-before relation with 3 processes and message passing",
+  "scenario_type": "logical_clock",
+  "processes": [0, 1, 2],
+  "parameters": {
+    "events_per_process": 4,
+    "message_probability": 0.3,
+    "simulation_duration": 10.0
+  },
+  "events": [
+    {
+      "id": 1,
+      "process_id": 0,
+      "timestamp": 1,
+      "type": "internal",
+      "description": "Process 0 internal event"
+    },
+    {
+      "id": 2,
+      "process_id": 0,
+      "timestamp": 2,
+      "type": "send",
+      "to": 1,
+      "message_id": 1,
+      "description": "Process 0 sends to Process 1"
+    },
+    {
+      "id": 3,
+      "process_id": 1,
+      "timestamp": 3,
+      "type": "receive",
+      "from": 0,
+      "message_id": 1,
+      "description": "Process 1 receives from Process 0"
+    }
+  ]
+}
