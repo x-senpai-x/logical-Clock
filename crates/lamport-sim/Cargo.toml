@@ -1,0 +1,32 @@
+[package]
+name = "lamport-sim"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Async simulator for Lamport logical clocks algorithms"
+repository.workspace = true
+keywords = ["distributed-systems", "logical-clocks", "simulation", "async"]
+categories = ["simulation", "concurrency"]
+
+[lib]
+name = "lamport_sim"
+path = "src/lib.rs"
+
+[[bin]]
+name = "lamport-sim"
+path = "src/main.rs"
+
+[dependencies]
+lamport-core = { path = "../lamport-core" }
+tokio = { workspace = true }
+async-std = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+rand = { workspace = true }
+
+[dev-dependencies]
+criterion = { workspace = true }
